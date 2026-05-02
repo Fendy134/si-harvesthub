@@ -1,0 +1,43 @@
+# Ignore uploaded files
+uploads/*
+!uploads/.htaccess
+!uploads/README.md
+!uploads/products/.htaccess
+!uploads/products/index.php
+!uploads/products/no-image.jpg
+!uploads/bukti_transfer/.htaccess
+!uploads/bukti_transfer/index.php
+
+# Ignore config files with sensitive data
+config/database.php
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Ignore temporary files
+*.tmp
+*.temp
+*.log
+*.cache
+
+# Ignore batch files (optional - untuk development lokal)
+fix_port_80.bat
+start_server.bat
+
+# Ignore test files
+test.php
+preview_background.html
+
+# Ignore documentation files (optional)
+CARA_*.md
+FIX_*.md
+CEK_*.md
+START_HERE.html

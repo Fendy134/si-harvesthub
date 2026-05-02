@@ -1,0 +1,46 @@
+# Enable error reporting (development only)
+php_flag display_errors on
+php_value error_reporting E_ALL
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Allow access to this directory
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+# For Apache 2.2
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Set DirectoryIndex
+DirectoryIndex index.php index.html
+
+# Custom error pages (optional)
+# ErrorDocument 404 /404.php
+# ErrorDocument 500 /500.php
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Rewrite rules (if needed)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /harvesthub/
+</IfModule>
